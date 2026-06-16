@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TaskFlow Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>TaskFlow Dashboard</h1>
+    <a href="/logout">Logout</a>
+</header>
+
+<div class="container">
+
+    <h2>Add Task</h2>
+
+    <form action="/add_task" method="POST">
+
+        <input type="text"
+               name="title"
+               placeholder="Task Title"
+               required>
+
+        <textarea
+            name="description"
+            placeholder="Task Description"></textarea>
+
+        <select name="priority">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+        </select>
+
+        <input type="date"
+               name="due_date"
+               required>
+
+        <button type="submit">
+            Add Task
+        </button>
+
+    </form>
+
+    <hr>
+
+    <h2>Your Tasks</h2>
+
+    {% for task in tasks %}
+
+    <div class="task-card">
+
+        <h3>{{ task['title'] }}</h3>
+
+        <p>{{ task['description'] }}</p>
+
+        <p>Priority: {{ task['priority'] }}</p>
+
+        <p>Status: {{ task['status'] }}</p>
+
+        <p>Due Date: {{ task['due_date'] }}</p>
+
+        <a href="/edit/{{ task['id'] }}">Edit</a>
+
+        <a href="/complete/{{ task['id'] }}">Complete</a>
+
+        <a href="/delete/{{ task['id'] }}">Delete</a>
+
+    </div>
+
+    <br>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
